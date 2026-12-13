@@ -9,3 +9,9 @@ test("the root page loads at the base URL @smoke", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("the task board shows the Tasks section and the create button @smoke", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 2, name: "Tasks" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add task" })).toBeVisible();
+});
