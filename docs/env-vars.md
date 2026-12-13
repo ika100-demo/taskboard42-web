@@ -8,6 +8,7 @@ Configuration is read exclusively from environment variables. Defaults below are
 |---|---|---|
 | `PORT` | `3000` | HTTP port the server listens on. |
 | `NODE_ENV` | `production` (in the image) | Node environment. |
+| `API_URL` | _(unset: the page shows the unavailable message)_ | Base URL of `taskboard42-api`, server-only; `http://taskboard42-api` in the cluster, set by the gitops entry. |
 
 ## Observability
 
