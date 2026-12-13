@@ -57,8 +57,11 @@ describe("listTasks", () => {
   });
 
   it("AC-001.6 treats a timeout (5 s abort) as unavailable", async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
     fetchMock.mockRejectedValue(new DOMException("The operation was aborted due to timeout", "TimeoutError"));
     expect(await listTasks()).toEqual({ ok: false });
+    expect(timeoutSpy).toHaveBeenCalledWith(5000);
+    timeoutSpy.mockRestore();
   });
 
   it("AC-001.6 treats 503, an unlisted status and a non-JSON body as unavailable", async () => {
@@ -145,9 +148,12 @@ describe("createTask", () => {
     fetchMock.mockRejectedValueOnce(new TypeError("fetch failed"));
     expect(await createTask({ title: "x", due_date: null })).toEqual({ ok: false, kind: "unavailable" });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
     fetchMock.mockRejectedValueOnce(new DOMException("timeout", "TimeoutError"));
     expect(await createTask({ title: "x", due_date: null })).toEqual({ ok: false, kind: "unavailable" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(timeoutSpy).toHaveBeenCalledWith(5000);
+    timeoutSpy.mockRestore();
   });
 
   it("AC-001.7 503, unlisted status and non-JSON body are unavailable", async () => {
