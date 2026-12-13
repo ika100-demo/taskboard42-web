@@ -10,12 +10,14 @@ tasks:
     covers: [AC-001.1, AC-001.2, AC-001.3, AC-001.5, AC-001.6, AC-001.7]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Add title validation, UI messages and the ErrorMessage component
     files: [lib/tasks/validate.ts, lib/tasks/messages.ts, app/_components/error-message.tsx, app/_components/icons.tsx, tests/tasks-validate.test.ts, tests/error-message.test.tsx]
     covers: [AC-001.4, AC-001.5]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t3
     title: Add the TaskList component (list, empty, unavailable)
     files: [app/_components/task-list.tsx, tests/task-list.test.tsx]
