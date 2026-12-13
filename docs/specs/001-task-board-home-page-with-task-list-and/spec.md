@@ -1,7 +1,7 @@
 ---
 spec_id: 001-task-board-home-page-with-task-list-and
 title: Task board home page with task list and create form
-status: building
+status: done
 priority: P1
 shape: web-nextjs
 parent: ika100-demo/taskboard42-gitops:001-persistent-tasks-in-postgres-with-web
@@ -155,3 +155,4 @@ Calls to the API run on the Next.js server (server component / server action or 
 - 2026-12-13 created from the system plan, with its criteria (spec 147)
 - 2026-12-13 approved
 - 2026-12-13 building
+- 2026-12-13 done
